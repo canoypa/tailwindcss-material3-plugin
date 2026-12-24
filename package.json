@@ -1,6 +1,7 @@
 {
   "name": "tailwindcss-material3-plugin",
   "version": "0.4.0",
+  "packageManager": "pnpm@11.29.1",
   "main": "dist/index.cjs",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -15,9 +16,6 @@
   "files": [
     "dist"
   ],
-  "pnpm": {
-    "onlyBuiltDependencies": ["@swc/core"]
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/canoypa/tailwindcss-material3-plugin.git"
