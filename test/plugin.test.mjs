@@ -84,6 +84,18 @@ test('options', async (t) => {
   snapshot(t, css, 'options')
 })
 
+// The default variant is covered by 'output'.
+test('variant colors', (t) => {
+  const variants = ['content', 'tonal-spot', 'vibrant', 'expressive', 'neutral']
+  const colors = Object.fromEntries(
+    variants.map((variant) => {
+      const { light, dark } = material3({ sourceColor, variant }).config.theme.extend.colors.md
+      return [variant, Object.fromEntries(Object.keys(light).map((name) => [name, `${light[name]} ${dark[name]}`]))]
+    }),
+  )
+  t.assert.fileSnapshot(colors, new URL('__snapshots__/variant-colors.json', import.meta.url).pathname)
+})
+
 test('dark colors follow the dark variant through @config', async (t) => {
   const plugin = material3({ sourceColor })
   const css = await build(`${configCss}\n@custom-variant dark (&:where(.dark, .dark *));`, plugin, [])
